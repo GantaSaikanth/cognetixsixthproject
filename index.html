@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <title>Food Delivery App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header>
+      <div class="heading-container">
+        <h1>Swiggy</h1>
+        <div class="search-container">
+          <i style="font-size:15px" class="fa">&#xf002;</i>
+          <input id="searchRestaurant" type="search" placeholder="search restaurants and dishes..." />
+          <i style="font-size:15px" class="fa">&#xf130;</i>
+        </div>
+      </div>
+      <button class="cart-btn" id="cartButton">
+        <i style="font-size:24px" class="fa">&#xf07a;</i>
+      </button>
+      
+
+    </header>
+  <main class="main-container">
+    <div id="restaurants" class="restraunts-container">
+    </div>
+
+    <section id="menuPage" class="menu-page">
+      <button id="backBtn">← Back</button>
+    </section>
+
+    <section class="drawer hidden" id="cart">
+
+    </section>
+
+
+<div id="checkoutModal" class="modal hidden">
+  <div class="modal-content">
+    <h2>Order Summary</h2>
+
+    <div id="checkoutItems"></div>
+
+    <hr />
+    <p>Subtotal: ₹<span id="checkoutSubtotal"></span></p>
+    <p>Tax (5%): ₹<span id="checkoutTax"></span></p>
+    <p>Delivery: ₹30</p>
+    <h3>Total: ₹<span id="checkoutTotal"></span></h3>
+
+    <button onclick="confirmOrder()">Confirm Order</button>
+    <button onclick="closeCheckout()">Cancel</button>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div id="successModal" class="modal hidden">
+  <div class="modal-content">
+    <h2>Order Confirmed ✅</h2>
+    <p>Order ID: <strong id="orderId"></strong></p>
+    <p id="estimated">Estimated</p>
+    <button onclick="closeSuccess()">OK</button>
+  </div>
+</div>
+
+
+    
+  </main>
+
+
+  <script src="script.js"></script>
+</body>
+
+</html>
